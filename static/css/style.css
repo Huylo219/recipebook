@@ -1,0 +1,48 @@
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    margin-top: -1rem;
+}
+
+.recipe-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.ingredients-list, .instructions-list {
+    background: #f8f9fa;
+    border-left: 4px solid #007bff;
+}
+
+.review {
+    transition: background-color 0.3s ease;
+}
+
+.review:hover {
+    background-color: #f8f9fa;
+}
+
+.badge {
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.card-header h3, .card-header h4, .card-header h5 {
+    margin: 0;
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}

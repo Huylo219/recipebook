@@ -1,0 +1,98 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block title %}Главная - Книга рецептов{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center py-5 mb-4">
+    <h1 class="display-4">Добро пожаловать в Книгу рецептов!</h1>
+    <p class="lead">Откройте для себя удивительные рецепты или поделитесь своими кулинарными шедеврами</p>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-user-plus"></i> Присоединиться
+        </a>
+    {% endif %}
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-star text-warning"></i> Популярные рецепты
+        </h2>
+        <div class="row">
+            {% for recipe in popular_recipes %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 recipe-card">
+                        {% if recipe.image_url %}
+                            <img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-utensils fa-3x"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ recipe.title }}</h5>
+                            <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+                            <div class="mb-2">
+                                <span class="badge bg-primary">{{ recipe.get_difficulty_display }}</span>
+                                <span class="badge bg-info"><i class="far fa-clock"></i> {{ recipe.cooking_time }} мин</span>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-star"></i> {{ recipe.average_rating|floatformat:1 }}
+                                </span>
+                            </div>
+                            <p class="text-muted small">
+                                <i class="fas fa-user"></i> {{ recipe.author.username }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-outline-primary w-100">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-center">Пока нет рецептов. Будьте первым!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-newspaper"></i> Новые рецепты
+        </h2>
+        <div class="row">
+            {% for recipe in recipes %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 recipe-card">
+                        {% if recipe.image_url %}
+                            <img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-utensils fa-3x"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ recipe.title }}</h5>
+                            <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+                            <div class="mb-2">
+                                <span class="badge bg-primary">{{ recipe.get_difficulty_display }}</span>
+                                <span class="badge bg-info"><i class="far fa-clock"></i> {{ recipe.cooking_time }} мин</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-outline-primary w-100">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-center">Пока нет рецептов. Добавьте первый рецепт!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
